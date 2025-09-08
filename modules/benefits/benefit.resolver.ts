@@ -52,6 +52,13 @@ export class BenefitsResolver {
 		@CurrentTenant() tenantId: string,
 		@Args('input') input: CreateBenefitInput,
 	) {
-		const created: any = await this.service
+		const created: any = await this.service.create(tenantId, input);
+		return {
+			id: created._id.toString(),
+			code: created.code,
+			title: created.title,
+			description: created.description,
+			netCost: created.netCost,
+		};
 	}
 }
